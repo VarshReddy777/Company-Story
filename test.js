@@ -1,0 +1,12 @@
+const assert=require('assert'),{build,date}=require('./story.js');
+const s=build(require('./filings.json')),y=fy=>s.years.find(r=>r.fy===fy);
+assert(y('2020-21').missing);
+assert.strictEqual(y('2023-24').revenue,8.91e7);
+assert.strictEqual(y('2021-22').revenue,412.9e5);
+assert.strictEqual(date('29/10/2019'),'2019-10-29');
+assert.strictEqual(date('2019-02-31'),null);
+assert.throws(()=>build({filings:[]}));assert.throws(()=>build(null));
+const {money}=require('./story.js');
+assert.strictEqual(money(891000),'₹8.91 lakh');
+assert(s.timeline['2021-22'].some(f=>/^Later replaced/.test(f.summary)));
+console.log('All tests passed');console.log(s.issues.map(i=>i.title).join('\n'));
