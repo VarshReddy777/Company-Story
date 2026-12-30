@@ -30,6 +30,10 @@ function render(raw){
   $('company').textContent=s.company;$('head').textContent=head;$('sub').textContent=sub;$('note').textContent=s.note||'';
   $('flag').textContent=s.issues.length?`${s.issues.length} things to check before relying on this`:'No data problems found';
   $('charts').hidden=!last;
+  $('stats').hidden=!last;
+  if(last){const card=(k,v,n)=>`<div><dt>${k}</dt><dd>${v}<small>${n}</small></dd></div>`,note=`FY ${last.fy}${last.assumed?', unit assumed':''}`;
+    $('stats').innerHTML=card('Latest revenue',money(last.revenue),note)+card(last.profit<0?'Latest loss':'Latest profit',money(Math.abs(last.profit)),note)
+    +(last.revenue>0?card(last.profit<0?'Lost on every ₹100 of sales':'Kept from every ₹100 of sales','₹'+(Math.abs(last.profit)/last.revenue*100).toFixed(1),'Profit margin, '+note):'')}
   $('rev').innerHTML=chart(s.years,'revenue');$('pro').innerHTML=chart(s.years,'profit');
   $('star').hidden=!have.some(y=>y.assumed);
   const fys=Object.keys(s.timeline).sort().reverse();
@@ -45,7 +49,7 @@ function load(text){const err=$('error');
     let raw;try{raw=JSON.parse(text)}catch{throw Error('This is not valid JSON. Check for a missing comma or bracket.')}
     render(raw);err.hidden=true;$('story').hidden=false}
   catch(e){err.textContent=e.message;err.hidden=false;$('story').hidden=true}}
-$('file').onchange=async e=>{const f=e.target.files[0];if(f)load(await f.text());e.target.value=''};
-const sample=()=>fetch('filings.json').then(r=>{if(!r.ok)throw 0;return r.text()}).then(load)
+$('file').onchange=async e=>{const f=e.target.files[0];if(f){load(await f.text());$('reset').hidden=false}e.target.value=''};
+const sample=()=>fetch('filings.json').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{load(t);$('reset').hidden=true})
   .catch(()=>{$('error').textContent='The sample could not be loaded. Refresh, or open a file.';$('error').hidden=false});
 $('reset').onclick=sample;sample();

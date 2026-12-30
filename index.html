@@ -2,13 +2,15 @@
 <title>Company story from filings</title>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css"></head><body>
-<header><span>Company story</span><span class="tools"><label>Open another file<input type="file" id="file" accept=".json,application/json"></label><button id="reset">Show sample</button></span></header>
+<header><span class="brand">Company story</span><span class="tools"><label>Open another file<input type="file" id="file"></label><button id="reset" hidden>Back to sample</button></span></header>
 <main><p id="error" role="alert" hidden></p>
 <div id="story" hidden>
 <section class="hero"><p id="company"></p><h1 id="head"></h1><p id="sub"></p><a id="flag" href="#checks"></a></section>
-<section id="charts"><h2>Revenue</h2><ol class="chart" id="rev"></ol><h2>Profit and loss</h2><ol class="chart" id="pro"></ol>
-<p class="fine" id="star">* Unit corrected by assumption. See the checks below.</p></section>
-<section><h2>What happened, year by year</h2><p class="fine">Newest first. A financial year runs April to March.</p><div id="years"></div></section>
+<dl id="stats"></dl>
+<nav aria-label="Sections"><a href="#charts">Money</a><a href="#timeline">Timeline</a><a href="#checks">Data checks</a></nav>
+<section id="charts"><div class="card"><h2>Revenue</h2><ol class="chart" id="rev"></ol></div><div class="card"><h2>Profit and loss</h2><ol class="chart" id="pro"></ol></div>
+<p class="fine" id="star">* Unit corrected by assumption. See the data checks.</p></section>
+<section id="timeline"><h2>What happened, year by year</h2><p class="fine">Newest first. A financial year runs April to March. Tap a year to open or close it.</p><div id="years" class="card"></div></section>
 <section id="checks"><h2>Problems in the data, and what we did</h2><ol id="issues"></ol></section>
 <p class="fine" id="note"></p></div></main>
 <script src="story.js"></script><script src="app.js"></script></body></html>
