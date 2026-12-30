@@ -38,7 +38,7 @@ function render(raw){
   $('star').hidden=!have.some(y=>y.assumed);
   const fys=Object.keys(s.timeline).sort().reverse();
   $('years').innerHTML=fys.map((fy,i)=>`<details ${i<3||fys.length<6?'open':''}><summary>FY ${esc(fy)}</summary><ul>${
-    s.timeline[fy].map(f=>`<li class="${f.doubt?'doubt':''}">${sentence(f)}${f.summary?`<div>${esc(f.summary)}</div>`:''}<small>${f.doubt?'Date doubtful. Recorded as ':f.form==='Accounts'||f.form==='Annual return'?'Filed ':''}${day(f.filed)}, ${esc(f.id)}</small></li>`).join('')||'<li>Nothing on file for this year</li>'
+    s.timeline[fy].map(f=>`<li class="t-${String(f.form).replace(/\W.*/,'')} ${f.doubt?'doubt':''}">${sentence(f)}${f.summary?`<div>${esc(f.summary)}</div>`:''}<small>${f.doubt?'Date doubtful. Recorded as ':f.form==='Accounts'||f.form==='Annual return'?'Filed ':''}${day(f.filed)}, ${esc(f.id)}</small></li>`).join('')||'<li>Nothing on file for this year</li>'
   }</ul></details>`).join('');
   $('issues').innerHTML=s.issues.slice(0,50).map(i=>`<li><h3>${esc(i.title)}</h3><p>${esc(i.found)}</p><p class="did">${esc(i.did)}</p></li>`).join('')||'<li>Every filing was read as it stands.</li>';
   if(s.issues.length>50)$('issues').innerHTML+=`<li>${s.issues.length-50} more problems are not shown. Check the source file.</li>`;
