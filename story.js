@@ -40,18 +40,25 @@ function build(raw){
   }
   const rows=Object.values(acc).sort((a,b)=>a.fy.localeCompare(b.fy));
 
-  // A year ~100x smaller than both neighbours is almost certainly the wrong unit.
-  rows.forEach((r,i)=>{const p=rows[i-1],n=rows[i+1];if(!p||!n)return;
-    const mid=Math.sqrt(p.revenue*n.revenue),fixed=r.revenue*100;
-    if(mid>0&&r.revenue<mid/20&&fixed>mid/3&&fixed<mid*3){
-      issue('Unit looks wrong',`FY ${r.fy} says revenue was ${money(r.revenue)}, about 1% of the years around it.`,`Assumed crore was meant, not lakh: ${money(fixed)}. Please confirm against the original document.`,r.fy);
-      r.revenue=fixed;r.profit*=100;r.assumed=true}});
+  
+  // Flag unusually low figures without automatically changing the original values.
+rows.forEach((r, i) => {
+  const p = rows[i - 1];
+  const n = rows[i + 1];
 
-  const figures=(rev,pro)=>`Revenue ${money(rev)}, ${pro<0?'loss':'profit'} ${money(Math.abs(pro))}`;
-  for(const r of rows){
-    r.src.summary=figures(r.revenue,r.profit)+(r.assumed?' (unit assumed)':'');
-    for(let o=r.revised;o;o=o.revised)o.src.summary='Later replaced. '+figures(o.revenue,o.profit);
+  if (!p || !n) return;
+
+  const mid = Math.sqrt(p.revenue * n.revenue);
+
+  if (mid > 0 && r.revenue < mid / 20) {
+    issue(
+      'Unusual financial figure',
+      `FY ${r.fy} reports revenue of ${money(r.revenue)}, which is much lower than the surrounding years.`,
+      'Kept the original reported figures unchanged. Please verify against the original filing.',
+      r.fy
+    );
   }
+});
 
   const years=[];
   if(rows.length){const a=+rows[0].fy.slice(0,4),b=+rows.at(-1).fy.slice(0,4);
