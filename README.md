@@ -1,5 +1,6 @@
 # Company story from filings
 A one-page site that turns a company's raw filings into a story a business owner can read quickly. All data is made up.
+
 Live Link: https://varshreddy777.github.io/Company-Story/ 
 
 ## Assumptions
