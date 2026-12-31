@@ -21,6 +21,11 @@ Live Link: https://varshreddy777.github.io/Company-Story/
 | Loan repaid before it was registered | Date marked as doubtful |
 | Annual returns missing for some years | Reported as absent from this file |
 
+## How it works
+`filings.json` → `story.js` (reads, checks and groups) → `app.js` (draws) → `index.html` and `styles.css`
+
+The data logic is kept separate from the page so it can be tested on its own.
+
 
 ## What you can see
 - A one-line headline and three summary figures
