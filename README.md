@@ -22,10 +22,34 @@ Live Link: https://varshreddy777.github.io/Company-Story/
 | Annual returns missing for some years | Reported as absent from this file |
 
 ## How it works
-`filings.json` → `story.js` (reads, checks and groups) → `app.js` (draws) → `index.html` and `styles.css`
 
-The data logic is kept separate from the page so it can be tested on its own.
+`filings.json` → `story.js` → `app.js` → the page
 
+| File | Job |
+|---|---|
+| `filings.json` | Raw filing data |
+| `story.js` | Cleans, checks and groups the data |
+| `app.js` | Draws the headline, cards, charts, timeline and checks |
+| `index.html` | Page structure |
+| `styles.css` | Colours, spacing and phone layout |
+| `test.js` | Tests for the main data rules |
+
+### Steps inside `story.js`
+1. Rejects a file that is empty, the wrong shape or too long.
+2. Converts dates to one format.
+3. Removes exact duplicate filings.
+4. Converts rupees, lakhs and crores into rupees.
+5. Uses the later accounts when a year is filed twice.
+6. Checks for a unit that looks wrong.
+7. Finds missing years and a loan repaid before it was registered.
+8. Groups filings by financial year (April to March).
+
+### Example: FY 2023-24
+The file says revenue is 8.91 lakh. The year before is ₹6.38 crore and the year after is ₹11.25 crore, so 8.91 lakh is very unlikely. The page reads it as ₹8.91 crore, draws a dashed bar and explains the assumption. This is a judgement and should be checked against the original document.
+
+### What could go wrong
+- A wrong unit in the first or last year is not detected.
+- A real one-year collapse followed by a recovery could be wrongly corrected.
 
 ## What you can see
 - A one-line headline and three summary figures
